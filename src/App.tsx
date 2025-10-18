@@ -27,8 +27,7 @@ function App() {
 
   const apiUrl = useMemo(() => {
     return (
-      import.meta.env.VITE_API_URL ||
-      'https://3jkytgq483.execute-api.us-east-1.amazonaws.com/dev/hot-tubs'
+      import.meta.env.VITE_API_URL
     )
   }, [])
 
@@ -39,7 +38,7 @@ function App() {
       const response = await fetch(apiUrl, {
         headers: {
           // Some APIs require Authorization; this matches your sample request
-          Authorization: 'test',
+          Authorization: 'free-hot-tub',
         },
       })
       if (!response.ok) {
