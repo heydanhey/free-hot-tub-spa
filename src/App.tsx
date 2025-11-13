@@ -23,7 +23,6 @@ function App() {
   const [listings, setListings] = useState<Listing[] | null>(null)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
-  const [lastUpdated, setLastUpdated] = useState<string | null>(null)
 
   const apiUrl = useMemo(() => {
     return (
@@ -49,7 +48,6 @@ function App() {
         throw new Error('API returned unsuccessful response')
       }
       setListings(data.listings)
-      setLastUpdated(data.timestamp || new Date().toISOString())
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unknown error'
       setError(message)
