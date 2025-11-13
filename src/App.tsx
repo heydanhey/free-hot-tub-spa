@@ -67,14 +67,6 @@ function App() {
     <div className="container">
       <header className="header">
         <h1>Free Hot Tubs</h1>
-        <div className="header-actions">
-          <button className="refresh-button" onClick={fetchListings} disabled={loading}>
-            {loading ? 'Loading…' : 'Refresh'}
-          </button>
-          {lastUpdated && (
-            <span className="timestamp">Updated {new Date(lastUpdated).toLocaleString()}</span>
-          )}
-        </div>
       </header>
 
       {error && (
@@ -94,24 +86,25 @@ function App() {
 
       {!error && !loading && listings && listings.length > 0 && (
         <ul className="grid">
-          {listings.map((item) => (
+          {listings.sort((a, b) => new Date(b.scrapedAt).getTime() - new Date(a.scrapedAt).getTime()).slice(0, 100).map((item) => (
             <li key={item.id} className="card">
-              <a href={item.link} target="_blank" rel="noreferrer" className="image-link">
+              {item.imageLink && <a href={item.link} target="_blank" rel="noreferrer" className="image-link">
                 {/* Image might be missing or blocked; let it fail gracefully */}
                 <img src={item.imageLink} alt={item.title} className="image" />
-              </a>
+              </a>}
               <div className="card-body">
                 <div className="title-row">
                   <a href={item.link} target="_blank" rel="noreferrer" className="title">
                     {item.title}
                   </a>
-                  <span className="price">{item.price}</span>
                 </div>
                 <div className="meta">
                   <span className="location">{item.location}</span>
-                  <span className="date">{new Date(item.scrapedAt).toLocaleString()}</span>
                 </div>
                 <p className="description">{item.description}</p>
+                <div className="meta">
+                  <span>{new Date(item.scrapedAt).toLocaleString()}</span>
+                </div>
               </div>
             </li>
           ))}

@@ -1,4 +1,6 @@
-# React SPA (Vite)
+# Free Hot Tubs
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/91982960-9545-49a6-8e86-a13e61d93cbf/deploy-status)](https://app.netlify.com/projects/free-hot-tub/deploys)
 
 A minimal React + TypeScript SPA scaffolded with Vite, ready for static hosting (Netlify, Vercel, GitHub Pages). Includes SPA routing redirects for Netlify.
 

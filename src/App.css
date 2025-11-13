@@ -20,7 +20,9 @@
 
 .header h1 {
   margin: 0;
-  font-size: 1.6rem;
+  color: #111827;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
 }
 
 .header-actions {
@@ -58,7 +60,8 @@
 }
 
 .loading {
-  background: #f6f7ff;
+  background: #ADD8E6;
+  color: #111827;
 }
 
 .empty {
@@ -90,7 +93,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: #ADD8E6;
 }
 
 .image-link {
